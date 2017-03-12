@@ -1,0 +1,1 @@
+All the materials of this timing attack attempt are located at <https://github.com/gnull/sca-playground/tree/master/strcmp-attack>.
