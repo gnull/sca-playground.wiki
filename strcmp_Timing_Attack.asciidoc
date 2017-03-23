@@ -6,16 +6,22 @@ https://github.com/gnull/sca-playground/tree/master/strcmp-attack.
 
 = Introduction
 
-I wrote a `vulnerable.c`
-footnote:[https://github.com/gnull/sca-playground/tree/master/strcmp-attack/vulnerable.c]
+I wrote a `vulnerable.c` footnoteref:[vulnerable,
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/vulnerable.c]
 program that takes a string as its first command line argument and compares it
 many times using `strcmp` with its internal static string that contains
 character `'a'` repeated 700 times. The number of comparison repetitions is
 passed to the program in another command line argument.
 
 This program also measures the time it took to execute the whole cycle of calls
-to `strcmp` using `rdtsc` x86 assembly instruction and prints it to standard
-output.
+to `strcmp` using `rdtsc` x86 assembly instruction footnote:[The number of
+cycles reported by the `rdtsc` instruction is associated with the CPU core that
+executes this instruction. The kernel scheduler is allowed to move `vulnerable`
+process to a differenct CPU core anytime making it measure time incorrectly.
+Maybe later I will make it issue `sched_setaffinity` systemcall to ensure that
+the process is being executed exactly on one core, but now I just hope that the
+scheduler usually doesn't move the process to another core.] and prints it to
+standard output.
 
 If we pass a string that starts with `'a'` repeated `n` times and followed by a
 character not equal to `'a'` this will lead each `strcmp` call to execute `n+1`
@@ -32,7 +38,26 @@ dependency using statistical analysis methods on large samples of data.
 
 = Data acquisition
 
-*TODO*
+I've written a Perl script `collect.pl` footnoteref:[collect,
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/collect.pl]
+that runs specified program specified number of times passing each time a
+string with a specified number of `'a'` characters at the beginning. Then it
+collects the timestamps reported by the program that was run and writes them
+together with parameters passed to the program to standard output in CSV
+format. See `README.md` footnoteref:[readme,
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/README.md]
+for usage examples.
+
+Here are some measures that I took to reduce the noise when doing measuremetns:
+
+* Reboot before each set of measurements;
+* Increase the priority of process whose time is being measured with `nice`
+  footnote:[https://en.wikipedia.org/wiki/Nice_(Unix)];
+* Stop heavy daemons like Xorg server;
+* Put all the network interfaces down.
+* Turn off automatic CPU frequency scaling with `cpupower`
+  footnote:[https://wiki.archlinux.org/index.php/CPU_frequency_scaling]
+  utility.
 
 = Analysis
 
