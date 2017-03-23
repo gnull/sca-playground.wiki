@@ -6,8 +6,8 @@ https://github.com/gnull/sca-playground/tree/master/strcmp-attack.
 
 = Introduction
 
-I wrote a `vulnerable.c` footnoteref:[vulnerable,
-https://github.com/gnull/sca-playground/tree/master/strcmp-attack/vulnerable.c]
+I wrote a
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/vulnerable.c[`vulnerable.c`]
 program that takes a string as its first command line argument and compares it
 many times using `strcmp` with its internal static string that contains
 character `'a'` repeated 700 times. The number of comparison repetitions is
@@ -38,25 +38,25 @@ dependency using statistical analysis methods on large samples of data.
 
 = Data acquisition
 
-I've written a Perl script `collect.pl` footnoteref:[collect,
-https://github.com/gnull/sca-playground/tree/master/strcmp-attack/collect.pl]
+I've written a Perl script
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/collect.pl[`collect.pl`]
 that runs specified program specified number of times passing each time a
 string with a specified number of `'a'` characters at the beginning. Then it
 collects the timestamps reported by the program that was run and writes them
 together with parameters passed to the program to standard output in CSV
-format. See `README.md` footnoteref:[readme,
-https://github.com/gnull/sca-playground/tree/master/strcmp-attack/README.md]
+format. See
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/README.md[`README.md`]
 for usage examples.
 
 Here are some measures that I took to reduce the noise when doing measuremetns:
 
 * Reboot before each set of measurements;
-* Increase the priority of process whose time is being measured with `nice`
-  footnote:[https://en.wikipedia.org/wiki/Nice_(Unix)];
+* Increase the priority of process whose time is being measured with
+  https://en.wikipedia.org/wiki/Nice_(Unix)[`nice`];
 * Stop heavy daemons like Xorg server;
 * Put all the network interfaces down.
-* Turn off automatic CPU frequency scaling with `cpupower`
-  footnote:[https://wiki.archlinux.org/index.php/CPU_frequency_scaling]
+* Turn off automatic https://en.wikipedia.org/wiki/Dynamic_frequency_scaling[CPU frequency scaling]
+  with https://wiki.archlinux.org/index.php/CPU_frequency_scaling[`cpupower`]
   utility.
 
 = Analysis
