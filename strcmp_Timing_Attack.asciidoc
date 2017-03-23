@@ -65,3 +65,9 @@ Here are some measures that I took to reduce the noise when doing measuremetns:
 = Analysis
 
 *TODO*
+
+= Experimental Results
+
+== Time measured internally
+
+== Time measured remotely
