@@ -4,7 +4,7 @@ The work is still in progress.
 All the materials of this timing attack attempt are located at
 https://github.com/gnull/sca-playground/tree/master/strcmp-attack.
 
-= Introduction
+== Introduction
 
 I wrote a
 https://github.com/gnull/sca-playground/tree/master/strcmp-attack/vulnerable.c[`vulnerable.c`]
@@ -39,7 +39,7 @@ many random processes (interruptions by the scheduler, system load, I/O delays,
 cache hits/misses), but I hope that it would be possible to detect the
 dependency using statistical analysis methods on large samples of data.
 
-= Data acquisition
+== Data acquisition
 
 I've written a Perl script
 https://github.com/gnull/sca-playground/tree/master/strcmp-attack/collect.pl[`collect.pl`]
@@ -97,12 +97,12 @@ $ uname -a
 Linux myhostname 4.10.3-1-ARCH #1 SMP PREEMPT Wed Mar 15 09:37:09 CET 2017 i686 GNU/Linux
 ----
 
-= Analysis
+== Analysis
 
 *TODO*
 
-= Experimental Results
+== Experimental Results
 
-== Time measured internally
+=== Time measured internally
 
-== Time measured remotely
+=== Time measured remotely
