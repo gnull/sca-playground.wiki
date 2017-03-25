@@ -17,8 +17,8 @@ This program also measures the time it took to execute the whole cycle of calls
 to `strcmp` using `rdtsc` x86 assembly instruction footnote:[The number of
 cycles reported by the `rdtsc` instruction is associated with the CPU core that
 executes this instruction. The kernel scheduler is allowed to move `vulnerable`
-process to a differenct CPU core anytime making it measure time incorrectly.
-Maybe later I will make it issue `sched_setaffinity` systemcall to ensure that
+process to a different CPU core anytime making it measure time incorrectly.
+Maybe later I will make it issue `sched_setaffinity` syscall to ensure that
 the process is being executed exactly on one core, but now I just hope that the
 scheduler usually doesn't move the process to another core.] and prints it to
 standard output.
@@ -28,7 +28,7 @@ character not equal to `'a'` this will lead each `strcmp` call to execute `n+1`
 comparisons (Assuming that `strcmp` is implemented as a cycle comparing the
 string sequentially byte-by-byte and returning when the first difference is
 found footnote:[Real Glibc `strcmp` implementation may be a lot more complex.
-E.g it may use SIMD istructions like SSE to compare multiple character with a
+E.g it may use SIMD instructions like SSE to compare multiple character with a
 single instruction or it may do some crazy heuristics. Maybe I should write my
 own dummy `strcmp` function and try attacking it.]).
 
@@ -52,9 +52,9 @@ https://github.com/gnull/sca-playground/tree/master/strcmp-attack/README.md[`REA
 for usage examples.
 
 I have been doing the measurements on the same machine in two different
-environments. The first environment was usual multiuser desktop Arch Linux
+environments. The first environment was usual multi user desktop Arch Linux
 distribution with few measures that I've taken to reduce the noise when doing
-measuremetns:
+measurements:
 
 * Reboot before each set of measurements;
 * Increase the priority of process whose time is being measured with
@@ -72,14 +72,14 @@ Here are the samples that I've obtained in this environment:
 * link:strcmp_Timing_Attack/internal-to-100.csv[internal-to-100.csv]
 * link:strcmp_Timing_Attack/external-to-100.csv[external-to-100.csv]
 
-The second environment option was to run the measurement code as the only
-userspace process on the system without an init system (systemd in my case),
-various daemon processes etc. To achieve this, one can append `init=/bin/bash`
-to kernel commandline arguments. This would lead the kernel to run `/bin/bash`
-as its first and the only process. Once the `bash` is started, you may manually
-setup the system (mount necessary partitions, load needed drivers, etc.) and
-start the measurements as usual by running `./collect.pl`, `./vulnerable` and
-so on.
+The second environment option was to run the measurement code as the only user
+space process on the system without an init system (e.g systemd), udev, and
+various daemon processes. To achieve this, one can append `init=/bin/bash` to
+kernel commandline arguments. This would lead the kernel to run `/bin/bash` as
+its first and the only user process. Once the `bash` is started, you may
+manually setup the system (mount necessary partitions, load needed drivers,
+etc.) and start the measurements as usual by running `./collect.pl`,
+`./vulnerable` and so on.
 
 Here are the samples from this environments:
 
