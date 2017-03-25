@@ -81,6 +81,8 @@ setup the system (mount necessary partitions, load needed drivers, etc.) and
 start the measurements as usual by running `./collect.pl`, `./vulnerable` and
 so on.
 
+Here are the samples from this environments:
+
 * link:./strcmp_Timing_Attack/external-init.csv[external-init.csv]
 * link:./strcmp_Timing_Attack/internal-init.csv[internal-init.csv]
 
