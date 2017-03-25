@@ -51,7 +51,10 @@ format. See
 https://github.com/gnull/sca-playground/tree/master/strcmp-attack/README.md[`README.md`]
 for usage examples.
 
-Here are some measures that I took to reduce the noise when doing measuremetns:
+I have been doing the measurements on the same machine in two different
+environments. The first environment was usual multiuser desktop Arch Linux
+distribution with few measures that I've taken to reduce the noise when doing
+measuremetns:
 
 * Reboot before each set of measurements;
 * Increase the priority of process whose time is being measured with
@@ -61,6 +64,25 @@ Here are some measures that I took to reduce the noise when doing measuremetns:
 * Turn off automatic https://en.wikipedia.org/wiki/Dynamic_frequency_scaling[CPU frequency scaling]
   with https://wiki.archlinux.org/index.php/CPU_frequency_scaling[`cpupower`]
   utility.
+
+Here are the samples that I've obtained in this environment:
+
+* link:strcmp_Timing_Attack/internal.csv[internal.csv]
+* link:strcmp_Timing_Attack/external.csv[external.csv]
+* link:strcmp_Timing_Attack/internal-to-100.csv[internal-to-100.csv]
+* link:strcmp_Timing_Attack/external-to-100.csv[external-to-100.csv]
+
+The second environment option was to run the measurement code as the only
+userspace process on the system without an init system (systemd in my case),
+various daemon processes etc. To achieve this, one can append `init=/bin/bash`
+to kernel commandline arguments. This would lead the kernel to run `/bin/bash`
+as its first and the only process. Once the `bash` is started, you may manually
+setup the system (mount necessary partitions, load needed drivers, etc.) and
+start the measurements as usual by running `./collect.pl`, `./vulnerable` and
+so on.
+
+* link:./strcmp_Timing_Attack/external-init.csv[external-init.csv]
+* link:./strcmp_Timing_Attack/internal-init.csv[internal-init.csv]
 
 Here is info on machine that was used for taking measurements:
 
@@ -100,9 +122,3 @@ Linux myhostname 4.10.3-1-ARCH #1 SMP PREEMPT Wed Mar 15 09:37:09 CET 2017 i686 
 == Analysis
 
 *TODO*
-
-== Experimental Results
-
-=== Time measured internally
-
-=== Time measured remotely
