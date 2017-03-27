@@ -72,6 +72,16 @@ Here are the samples that I've obtained in this environment:
 * link:strcmp_Timing_Attack/internal-to-100.csv[internal-to-100.csv]
 * link:strcmp_Timing_Attack/external-to-100.csv[external-to-100.csv]
 
+The samples were obtained by running:
+
+.Collecting the data
+----
+./collect.pl './vulnerable' 1000000 1 5 > internal.csv
+./collect.pl './timestamp ./vulnerable' 1000000 1 5 > external.csv
+./collect.pl './vulnerable' 1000000 1 100 > internal-to-100.csv
+./collect.pl './timestamp ./vulnerable' 1000000 1 100 > external-to-100.csv
+----
+
 The second environment option was to run the measurement code as the only user
 space process on the system without an init system (e.g systemd), udev, and
 various daemon processes. To achieve this, one can append `init=/bin/bash` to
@@ -85,6 +95,14 @@ Here are the samples from this environments:
 
 * link:./strcmp_Timing_Attack/external-init.csv[external-init.csv]
 * link:./strcmp_Timing_Attack/internal-init.csv[internal-init.csv]
+
+These samples were obtained by running:
+
+.Collecting the data
+----
+./collect.pl './vulnerable' 1000000 1 5 > internal-init.csv
+./collect.pl './timestamp ./vulnerable' 1000000 1 5 > external-init.csv
+----
 
 Here is info on machine that was used for taking measurements:
 
