@@ -161,6 +161,35 @@ First of all, let's find the standard deviation of samples:
 [1] 8106.717
 ----
 
+Now, run the https://en.wikipedia.org/wiki/Analysis_of_variance[ANOVA] test to
+see if the groups with different matching prefix lengths have any statistically
+significant differences in their means footnote:[The ANOVA test requires that
+the samples must be taken from "nearly normal" distribution. Warning: I haven't
+ensured that this requirement is satisfied in my case, I just hope it to be
+so.]:
 
+----
+> external_wide$length = as.factor(external_wide$length)
+> internal_wide$length = as.factor(internal_wide$length)
+> external_wide.aov = aov(cycles ~ length, external_wide)
+> internal_wide.aov = aov(cycles ~ length, internal_wide)
+> summary(external_wide.aov)
+                Df    Sum Sq   Mean Sq F value   Pr(>F)    
+length          99 2.637e+12 2.664e+10   1.793 2.16e-06 ***
+Residuals   999900 1.485e+16 1.485e+10                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(internal_wide.aov)
+                Df    Sum Sq   Mean Sq F value Pr(>F)    
+length          99 2.965e+11 2.994e+09   45.77 <2e-16 ***
+Residuals   999900 6.542e+13 6.543e+07                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+----
+
+Both samples show very small p-value (the `Pr(>F)` column). It means that the
+probability to obtain these samples from a distribution where the length of
+matched prefix and number of cycles are independent is very low, so in our
+sample at least one group deviates from the others significantly enough.
 
 === Results
