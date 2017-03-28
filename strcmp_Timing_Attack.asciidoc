@@ -70,10 +70,10 @@ measurements:
 
 Here are the samples that I've obtained in this environment:
 
-* link:strcmp_Timing_Attack/internal.csv[internal.csv]
-* link:strcmp_Timing_Attack/external.csv[external.csv]
-* link:strcmp_Timing_Attack/internal-to-100.csv[internal-to-100.csv]
-* link:strcmp_Timing_Attack/external-to-100.csv[external-to-100.csv]
+* link:strcmp_Timing_Attack/attempt-1/internal.csv[internal.csv]
+* link:strcmp_Timing_Attack/attempt-1/external.csv[external.csv]
+* link:strcmp_Timing_Attack/attempt-1/internal-to-100.csv[internal-to-100.csv]
+* link:strcmp_Timing_Attack/attempt-1/external-to-100.csv[external-to-100.csv]
 
 The samples were obtained by running:
 
@@ -96,8 +96,8 @@ etc.) and start the measurements as usual by running `./collect.pl`,
 
 Here are the samples from this environments:
 
-* link:./strcmp_Timing_Attack/external-init.csv[external-init.csv]
-* link:./strcmp_Timing_Attack/internal-init.csv[internal-init.csv]
+* link:./strcmp_Timing_Attack/attempt-1/external-init.csv[external-init.csv]
+* link:./strcmp_Timing_Attack/attempt-1/internal-init.csv[internal-init.csv]
 
 These samples were obtained by running:
 
