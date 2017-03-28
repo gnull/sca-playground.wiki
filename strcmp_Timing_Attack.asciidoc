@@ -7,10 +7,10 @@ The work is still in progress.
 All the materials of these timing attack attempts are located at
 https://github.com/gnull/sca-playground/tree/master/strcmp-attack.
 
-== Introduction
+== Attempt #1
 
 I wrote a
-https://github.com/gnull/sca-playground/tree/master/strcmp-attack/vulnerable.c[`vulnerable.c`]
+https://github.com/gnull/sca-playground/tree/bdccddfa673cfb9ec1dc0fc9765844b637ad2f3d/strcmp-attack/vulnerable.c[`vulnerable.c` (at commit bdccddfa)]
 program that takes a string as its first command line argument and compares it
 many times using `strcmp` with its internal static string that contains
 character `'a'` repeated 700 times. The number of comparison repetitions is
@@ -42,16 +42,16 @@ many random processes (interruptions by the scheduler, system load, I/O delays,
 cache hits/misses), but I hope that it would be possible to detect the
 dependency using statistical analysis methods on large samples of data.
 
-== Data acquisition
+=== Data acquisition
 
 I've written a Perl script
-https://github.com/gnull/sca-playground/tree/master/strcmp-attack/collect.pl[`collect.pl`]
+https://github.com/gnull/sca-playground/tree/bdccddfa673cfb9ec1dc0fc9765844b637ad2f3d/strcmp-attack/collect.pl[`collect.pl` (at commit bdccddfa)]
 that runs specified program specified number of times passing each time a
 string with a specified number of `'a'` characters at the beginning. Then it
 collects the timestamps reported by the program that was run and writes them
 together with parameters passed to the program to standard output in CSV
 format. See
-https://github.com/gnull/sca-playground/tree/master/strcmp-attack/README.md[`README.md`]
+https://github.com/gnull/sca-playground/tree/bdccddfa673cfb9ec1dc0fc9765844b637ad2f3d/strcmp-attack/README.md[`README.md` (at commit bdccddfa)]
 for usage examples.
 
 I have been doing the measurements on the same machine in two different
@@ -142,6 +142,6 @@ $ uname -a
 Linux myhostname 4.10.3-1-ARCH #1 SMP PREEMPT Wed Mar 15 09:37:09 CET 2017 i686 GNU/Linux
 ----
 
-== Analysis
+=== Analysis
 
 *TODO*
