@@ -192,4 +192,15 @@ probability to obtain these samples from a distribution where the length of
 matched prefix and number of cycles are independent is very low, so in our
 sample at least one group deviates from the others significantly enough.
 
+...
+
+At this moment I've noticed that script `./collect.pl` was constructing the
+string to be passed to `./vulnerable` incorrectly: it was appending `'b'` to a
+prefix with a random number of `'a'` characters. This approach was producing
+strings of different length, that could result in significant difference in
+execution times.
+
 === Results
+
+The samples were taken incorrectly at the beginning making all the latter
+analysins meaningless.
