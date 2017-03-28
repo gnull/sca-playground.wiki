@@ -1,5 +1,6 @@
 = Strcmp timing attack
 Ivan Oleynikov <ivan.oleynikov95@gmail.com>
+:toc:
 
 This page describes my attempts to launch a timing attack on `strcmp` function.
 The work is still in progress.
