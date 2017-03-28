@@ -4,7 +4,7 @@ Ivan Oleynikov <ivan.oleynikov95@gmail.com>
 This page describes my attempts to launch a timing attack on `strcmp` function.
 The work is still in progress.
 
-All the materials of this timing attack attempt are located at
+All the materials of these timing attack attempts are located at
 https://github.com/gnull/sca-playground/tree/master/strcmp-attack.
 
 == Introduction
