@@ -10,6 +10,9 @@ https://github.com/gnull/sca-playground/tree/master/strcmp-attack.
 
 == Attempt #1
 
+*Warning:* This section describes unsuccessful and useless attempt. It is left
+here temporarily. Please, skip it.
+
 I wrote a
 https://github.com/gnull/sca-playground/tree/bdccddfa673cfb9ec1dc0fc9765844b637ad2f3d/strcmp-attack/vulnerable.c[`vulnerable.c` (at commit bdccddfa)]
 program that takes a string as its first command line argument and compares it
