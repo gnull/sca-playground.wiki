@@ -207,3 +207,172 @@ execution times.
 
 The samples were taken incorrectly at the beginning making all the latter
 analysins meaningless.
+
+== Attempt #2
+
+Let's collect by million of sampes of internal and external timestamps:
+
+----
+./collect.pl ./vulnerable 1000000 10 5 > int-to-5-init.csv
+./collect.pl './timestamp ./vulnerable' 1000000 10 5 > ext-to-5-init.csv
+----
+
+These samples are available here:
+* link:./strcmp_Timing_Attack/attempt-2/ext-to-5-init.csv[ext-to-5-init.csv]
+* link:./strcmp_Timing_Attack/attempt-2/int-to-5-init.csv[int-to-5-init.csv]
+
+I've decided to collect by a million of measurements because this amount can be
+easily collected in 30-50 minutes. I have also specified number of inner cycle
+iterations to be 10. This number was picked without any reasonable purpose, we
+can adjust it later. The last argument to `./collect.pl` specifies the range
+from which the random length of matching prefix is chosen.
+
+Read the data:
+
+----
+> i = read.csv('int-to-5-init.csv')
+> e = read.csv('ext-to-5-init.csv')
+> i$length = as.factor(i$length)
+> e$length = as.factor(e$length)
+----
+
+Find the aggregated mean, median, and standard deviation of internal sample:
+
+----
+> aggregate(cycles ~ length, i, mean)
+  length    cycles
+1      0  902.3028
+2      1  912.2565
+3      2  949.0411
+4      3  981.6252
+5      4 1031.5561
+> aggregate(cycles ~ length, i, median)
+  length cycles
+1      0    877
+2      1    887
+3      2    920
+4      3    950
+5      4    997
+> aggregate(cycles ~ length, i, sd)
+  length   cycles
+1      0 1313.120
+2      1 1212.893
+3      2 1229.643
+4      3 1282.235
+5      4 1308.937
+----
+
+In the output of the first two commands it is clearly seen that increasing the
+length of the matched string also increases the mean and median of the sample.
+
+Let's find the same values for the externally measured sample:
+
+----
+> aggregate(cycles ~ length, e, mean)
+  length  cycles
+1      0 1222457
+2      1 1222562
+3      2 1222745
+4      3 1222602
+5      4 1222828
+> aggregate(cycles ~ length, e, median)
+  length  cycles
+1      0 1201068
+2      1 1201030
+3      2 1201123
+4      3 1200982
+5      4 1201230
+> aggregate(cycles ~ length, e, sd)
+  length   cycles
+1      0 51045.67
+2      1 51055.78
+3      2 51097.95
+4      3 51228.10
+5      4 51135.91
+----
+
+We can see that the SD of this sample is approximately 50 times larger than
+that of the previous one. Also the dependency of prefix length and aggregated
+mean/median is not so clear.
+
+Now, let's find if there is a statistically significant difference in groups
+with different prefix lengths using ANOVA test:
+
+----
+> i.aov = aov(cycles ~ length, i)
+> e.aov = aov(cycles ~ length, e)
+> summary(i.aov)
+               Df    Sum Sq   Mean Sq F value Pr(>F)    
+length      4e+00 2.244e+09 560898384   347.7 <2e-16 ***
+Residuals   1e+06 1.613e+12   1612968                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(e.aov)
+               Df    Sum Sq   Mean Sq F value Pr(>F)
+length      4e+00 1.741e+10 4.353e+09   1.666  0.155
+Residuals   1e+06 2.613e+15 2.613e+09               
+----
+
+The most interesting part of the output above are the p-values (the `Pr(>F)`
+column). For internally measured sample it equals `<2e-16` meaning that there
+is very small chance to obtain this sample from a population with distribution
+where the group means are equal. On the other hand, for externally measured
+sample the p-value is `0.155` that is quite high. Usually, obtaining the
+p-value larger than 0.05 is not enough to reject the null hypothesis
+footnote:[In our case the null hypothesis states that means of the execution
+times inside all the groups are equal. And rejecting it would be an evidence of
+some dependency between the group means].
+
+Now, let's apply the Tukey's ‘Honest Significant Difference’ method to compare
+each pair of groups is internally measured sample:
+
+----
+> TukeyHSD(i.aov)
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = cycles ~ length, data = i)
+
+$length
+          diff        lwr       upr    p adj
+1-0   9.953701  -1.010333  20.91774 0.095978
+2-0  46.738316  35.777005  57.69963 0.000000
+3-0  79.322429  68.357916  90.28694 0.000000
+4-0 129.253333 118.299019 140.20765 0.000000
+2-1  36.784615  25.829979  47.73925 0.000000
+3-1  69.368728  58.410888  80.32657 0.000000
+4-1 119.299632 108.351997 130.24727 0.000000
+3-2  32.584113  21.628997  43.53923 0.000000
+4-2  82.515017  71.570108  93.45993 0.000000
+4-3  49.930904  38.982788  60.87902 0.000000
+
+----
+
+For each pair of groups (except pair 0-1) the p-value is less than the
+precision of the output. It means that these groups can easily be distinguished
+once the sample of similar size is taken.
+
+For uniformity I present here the results of the same test for externally
+measured sample:
+
+----
+> TukeyHSD(e.aov)
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = cycles ~ length, data = e)
+
+$length
+          diff        lwr      upr     p adj
+1-0  105.07450 -335.95484 546.1038 0.9667137
+2-0  287.51066 -153.84027 728.8616 0.3870622
+3-0  144.42759 -296.75958 585.6148 0.8996204
+4-0  370.37720  -70.54786 811.3023 0.1475795
+2-1  182.43616 -258.44654 623.3189 0.7913543
+3-1   39.35309 -401.36568 480.0719 0.9992243
+4-1  265.30270 -175.15368 705.7591 0.4697278
+3-2 -143.08307 -584.12367 297.9575 0.9025690
+4-2   82.86654 -357.91185 523.6449 0.9861239
+4-3  225.94961 -214.66481 666.5640 0.6284231
+
+----
