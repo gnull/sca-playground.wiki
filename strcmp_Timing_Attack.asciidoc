@@ -216,6 +216,24 @@ We can see that the SD of this sample is approximately 50 times larger than
 that of the previous one. Also the dependency of prefix length and aggregated
 mean/median is not so clear.
 
+=== Q-Q plots
+
+.Q-Q plot for internally measured samples
+----
+> qqnorm(i$cycles)
+> qqline(i$cycles)
+----
+
+image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init.png[]
+
+.Q-Q plot for externally measured samples
+----
+> qqnorm(e$cycles)
+> qqline(e$cycles)
+----
+
+image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
+
 === ANOVA
 
 Now, let's find if there is a statistically significant difference in groups
