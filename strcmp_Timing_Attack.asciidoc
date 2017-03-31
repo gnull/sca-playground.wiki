@@ -325,3 +325,6 @@ $length
 ----
 
 === Linear Model
+
+*To be done:* Try to play with `lm` R function and see if it gives any
+interesting results.
