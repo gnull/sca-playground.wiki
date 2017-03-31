@@ -8,13 +8,15 @@ The work is still in progress.
 All the materials of these timing attack attempts are located at
 https://github.com/gnull/sca-playground/tree/master/strcmp-attack.
 
-== Attempt #1
+== Introduction
 
-*Warning:* This section describes unsuccessful and useless attempt. It is left
-here temporarily. Please, skip it.
+This section describes tools that I will use for the analysis. For a brief overview, see
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/README.md[`README.md`]
+
+=== `vulnerable.c`
 
 I wrote a
-https://github.com/gnull/sca-playground/tree/bdccddfa673cfb9ec1dc0fc9765844b637ad2f3d/strcmp-attack/vulnerable.c[`vulnerable.c` (at commit bdccddfa)]
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/vulnerable.c[`vulnerable.c`]
 program that takes a string as its first command line argument and compares it
 many times using `strcmp` with its internal static string that contains
 character `'a'` repeated 700 times. The number of comparison repetitions is
@@ -28,7 +30,14 @@ process to a different CPU core anytime making it measure time incorrectly.
 Maybe later I will make it issue `sched_setaffinity` syscall to ensure that
 the process is being executed exactly on one core, but now I just hope that the
 scheduler usually doesn't move the process to another core.] and prints it to
-standard output.
+standard output. For example:
+
+----
+./vulnerable some_random_string 100
+----
+
+will report how many cycles did it take to do 100 calls to
+`strcmp("some_random_string", "aaa...")`.
 
 If we pass a string that starts with `'a'` repeated `n` times and followed by a
 character not equal to `'a'` this will lead each `strcmp` call to execute `n+1`
@@ -46,22 +55,23 @@ many random processes (interruptions by the scheduler, system load, I/O delays,
 cache hits/misses), but I hope that it would be possible to detect the
 dependency using statistical analysis methods on large samples of data.
 
-=== Data acquisition
+=== `collect.pl`
 
 I've written a Perl script
-https://github.com/gnull/sca-playground/tree/bdccddfa673cfb9ec1dc0fc9765844b637ad2f3d/strcmp-attack/collect.pl[`collect.pl` (at commit bdccddfa)]
+https://github.com/gnull/sca-playground/tree/master/strcmp-attack/collect.pl[`collect.pl`]
 that runs specified program specified number of times passing each time a
 string with a specified number of `'a'` characters at the beginning. Then it
 collects the timestamps reported by the program that was run and writes them
 together with parameters passed to the program to standard output in CSV
-format. See
-https://github.com/gnull/sca-playground/tree/bdccddfa673cfb9ec1dc0fc9765844b637ad2f3d/strcmp-attack/README.md[`README.md` (at commit bdccddfa)]
-for usage examples.
+format.
+
+=== Measurement Environment
 
 I have been doing the measurements on the same machine in two different
-environments. The first environment was usual multi user desktop Arch Linux
-distribution with few measures that I've taken to reduce the noise when doing
-measurements:
+environments.
+
+The first environment was usual multi user desktop Arch Linux distribution with
+few measures that I've taken to reduce the noise when doing measurements:
 
 * Reboot before each set of measurements;
 * Increase the priority of process whose time is being measured with
@@ -72,23 +82,6 @@ measurements:
   with https://wiki.archlinux.org/index.php/CPU_frequency_scaling[`cpupower`]
   utility.
 
-Here are the samples that I've obtained in this environment:
-
-* link:strcmp_Timing_Attack/attempt-1/internal.csv[internal.csv]
-* link:strcmp_Timing_Attack/attempt-1/external.csv[external.csv]
-* link:strcmp_Timing_Attack/attempt-1/internal-to-100.csv[internal-to-100.csv]
-* link:strcmp_Timing_Attack/attempt-1/external-to-100.csv[external-to-100.csv]
-
-The samples were obtained by running:
-
-.Collecting the data
-----
-./collect.pl './vulnerable' 1000000 1 5 > internal.csv
-./collect.pl './timestamp ./vulnerable' 1000000 1 5 > external.csv
-./collect.pl './vulnerable' 1000000 1 100 > internal-to-100.csv
-./collect.pl './timestamp ./vulnerable' 1000000 1 100 > external-to-100.csv
-----
-
 The second environment option was to run the measurement code as the only user
 space process on the system without an init system (e.g systemd), udev, and
 various daemon processes. To achieve this, one can append `init=/bin/bash` to
@@ -98,18 +91,7 @@ manually setup the system (mount necessary partitions, load needed drivers,
 etc.) and start the measurements as usual by running `./collect.pl`,
 `./vulnerable` and so on.
 
-Here are the samples from this environments:
-
-* link:./strcmp_Timing_Attack/attempt-1/external-init.csv[external-init.csv]
-* link:./strcmp_Timing_Attack/attempt-1/internal-init.csv[internal-init.csv]
-
-These samples were obtained by running:
-
-.Collecting the data
-----
-./collect.pl './vulnerable' 1000000 1 5 > internal-init.csv
-./collect.pl './timestamp ./vulnerable' 1000000 1 5 > external-init.csv
-----
+=== Machine Info
 
 Here is info on machine that was used for taking measurements:
 
@@ -145,68 +127,6 @@ Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca 
 $ uname -a
 Linux myhostname 4.10.3-1-ARCH #1 SMP PREEMPT Wed Mar 15 09:37:09 CET 2017 i686 GNU/Linux
 ----
-
-=== Analysis
-
-I this section I'll briefly analyse the statistical properties of samples taken
-in the previous one. All the following code was run from the R interactive
-interpreter started in the directory
-link:./strcmp_Timing_Attack/attempt-1/[./strcmp_Timing_Attack/attempt-1/].
-
-First of all, let's find the standard deviation of samples:
-
-----
-> external_wide = read.csv('external-to-100.csv')
-> internal_wide = read.csv('internal-to-100.csv')
-> sd(external_wide$cycles)
-[1] 121884.3
-> sd(internal_wide$cycles)
-[1] 8106.717
-----
-
-Now, run the https://en.wikipedia.org/wiki/Analysis_of_variance[ANOVA] test to
-see if the groups with different matching prefix lengths have any statistically
-significant differences in their means footnote:[The ANOVA test requires that
-the samples must be taken from "nearly normal" distribution. Warning: I haven't
-ensured that this requirement is satisfied in my case, I just hope it to be
-so.]:
-
-----
-> external_wide$length = as.factor(external_wide$length)
-> internal_wide$length = as.factor(internal_wide$length)
-> external_wide.aov = aov(cycles ~ length, external_wide)
-> internal_wide.aov = aov(cycles ~ length, internal_wide)
-> summary(external_wide.aov)
-                Df    Sum Sq   Mean Sq F value   Pr(>F)    
-length          99 2.637e+12 2.664e+10   1.793 2.16e-06 ***
-Residuals   999900 1.485e+16 1.485e+10                     
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-> summary(internal_wide.aov)
-                Df    Sum Sq   Mean Sq F value Pr(>F)    
-length          99 2.965e+11 2.994e+09   45.77 <2e-16 ***
-Residuals   999900 6.542e+13 6.543e+07                   
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-----
-
-Both samples show very small p-value (the `Pr(>F)` column). It means that the
-probability to obtain these samples from a distribution where the length of
-matched prefix and number of cycles are independent is very low, so in our
-sample at least one group deviates from the others significantly enough.
-
-...
-
-At this moment I've noticed that script `./collect.pl` was constructing the
-string to be passed to `./vulnerable` incorrectly: it was appending `'b'` to a
-prefix with a random number of `'a'` characters. This approach was producing
-strings of different length, that could result in significant difference in
-execution times.
-
-=== Results
-
-The samples were taken incorrectly at the beginning making all the latter
-analysins meaningless.
 
 == Attempt #2
 
@@ -299,7 +219,11 @@ mean/median is not so clear.
 === ANOVA
 
 Now, let's find if there is a statistically significant difference in groups
-with different prefix lengths using ANOVA test:
+with different prefix lengths using
+https://en.wikipedia.org/wiki/Analysis_of_variance[ANOVA] footnote:[The ANOVA
+test requires that the samples must be taken from "nearly normal" distribution.
+Warning: I haven't ensured that this requirement is satisfied in my case, I
+just hope it to be so.] test:
 
 ----
 > i.aov = aov(cycles ~ length, i)
