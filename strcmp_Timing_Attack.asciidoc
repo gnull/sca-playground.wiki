@@ -236,7 +236,7 @@ image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
 
 === ANOVA
 
-Now, let's find if there is a statistically significant difference in groups
+Now, let's find if there is a statistically significant difference in means inside groups
 with different prefix lengths using
 https://en.wikipedia.org/wiki/Analysis_of_variance[ANOVA] footnote:[The ANOVA
 test requires that the samples must be taken from "nearly normal" distribution.
@@ -271,7 +271,7 @@ some dependency between the group means].
 === TukeyHSD
 
 Now, let's apply the Tukey's ‘Honest Significant Difference’ method to compare
-each pair of groups is internally measured sample:
+each pair of groups in internally measured sample:
 
 ----
 > TukeyHSD(i.aov)
