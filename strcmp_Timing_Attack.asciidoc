@@ -85,7 +85,7 @@ few measures that I've taken to reduce the noise when doing measurements:
 The second environment option was to run the measurement code as the only user
 space process on the system without an init system (e.g systemd), udev, and
 various daemon processes. To achieve this, one can append `init=/bin/bash` to
-kernel commandline arguments. This would lead the kernel to run `/bin/bash` as
+kernel command line arguments. This would lead the kernel to run `/bin/bash` as
 its first and the only user process. Once the `bash` is started, you may
 manually setup the system (mount necessary partitions, load needed drivers,
 etc.) and start the measurements as usual by running `./collect.pl`,
