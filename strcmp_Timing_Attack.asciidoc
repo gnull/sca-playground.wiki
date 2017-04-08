@@ -223,6 +223,10 @@ normal. This section presents
 http://data.library.virginia.edu/understanding-q-q-plots/[Q-Q plots] that allow
 us to visually compare obtained sample distributions with normal distribution.
 
+*TODO:* Write more detailed interpretation of the plots below.
+
+==== Internal measurements
+
 .Q-Q plot for internally measured samples
 ----
 > qqnorm(i$cycles)
@@ -252,6 +256,8 @@ image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers.png[]
 
 image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers.png[]
 
+==== External Measurements
+
 Now, let's plot the same values for externally measured samples:
 
 .Q-Q plot for externally measured samples
@@ -261,8 +267,6 @@ Now, let's plot the same values for externally measured samples:
 ----
 
 image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
-
-*TODO:* Write more detailed interpretation of the plots above.
 
 === ANOVA
 
