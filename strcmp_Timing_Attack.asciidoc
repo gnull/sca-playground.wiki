@@ -218,6 +218,11 @@ mean/median is not so clear.
 
 === Q-Q plots
 
+Some of statistical methods (like ANOVA) require the sample distribution to be
+normal. This section presents
+http://data.library.virginia.edu/understanding-q-q-plots/[Q-Q plots] that allow
+us to visually compare obtained sample distributions with normal distribution.
+
 .Q-Q plot for internally measured samples
 ----
 > qqnorm(i$cycles)
@@ -225,6 +230,29 @@ mean/median is not so clear.
 ----
 
 image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init.png[]
+
+This one seems to be pretty close to normal except of a group of ouliers in the
+top right corner. Let's investigate both groups of outliers and non-outliers
+separately.
+
+.Q-Q plot for non-outliers in internal measurements
+----
+> qqnorm(i$cycles[i$cycles < 3e+4])
+> qqline(i$cycles[i$cycles < 3e+4])
+----
+
+image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers.png[]
+
+
+.Q-Q plot for outliers in internal measurements
+----
+> qqnorm(i$cycles[i$cycles >= 3e+4])
+> qqline(i$cycles[i$cycles >= 3e+4])
+----
+
+image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers.png[]
+
+Now, let's plot the same values for externally measured samples:
 
 .Q-Q plot for externally measured samples
 ----
@@ -234,14 +262,17 @@ image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init.png[]
 
 image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
 
+*TODO:* Write more detailed interpretation of the plots above.
+
 === ANOVA
 
 Now, let's find if there is a statistically significant difference in means inside groups
 with different prefix lengths using
 https://en.wikipedia.org/wiki/Analysis_of_variance[ANOVA] footnote:[The ANOVA
 test requires that the samples must be taken from "nearly normal" distribution.
-Warning: I haven't ensured that this requirement is satisfied in my case, I
-just hope it to be so.] test:
+I am not sure if the plots presented in <<Q-Q plots>> section are evident
+enough to state that the distribution is close enough to normal. I hope it is
+:).] test:
 
 ----
 > i.aov = aov(cycles ~ length, i)
