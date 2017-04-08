@@ -22,7 +22,7 @@ many times using `strcmp` with its internal static string that contains
 character `'a'` repeated 700 times. The number of comparison repetitions is
 passed to the program in another command line argument.
 
-This program also measures the time it took to execute the whole cycle of calls
+This program also measures the time it took to execute the whole loop of calls
 to `strcmp` using `rdtsc` x86 assembly instruction footnote:[The number of
 cycles reported by the `rdtsc` instruction is associated with the CPU core that
 executes this instruction. The kernel scheduler is allowed to move `vulnerable`
@@ -36,12 +36,12 @@ standard output. For example:
 ./vulnerable some_random_string 100
 ----
 
-will report how many cycles did it take to do 100 calls to
+will report how many cycles did it take to do a loop of 100 calls to
 `strcmp("some_random_string", "aaa...")`.
 
 If we pass a string that starts with `'a'` repeated `n` times and followed by a
 character not equal to `'a'` this will lead each `strcmp` call to execute `n+1`
-comparisons (Assuming that `strcmp` is implemented as a cycle comparing the
+comparisons (Assuming that `strcmp` is implemented as a loop comparing the
 string sequentially byte-by-byte and returning when the first difference is
 found footnote:[Real Glibc `strcmp` implementation may be a lot more complex.
 E.g it may use SIMD instructions like SSE to compare multiple character with a
@@ -52,8 +52,8 @@ In this case one might expect the execution time reported by the `./vulnerable`
 to grow if the number of matching `'a'` characters in the beginning of the
 passed string is increased. It is obvious that the measured time if affected by
 many random processes (interruptions by the scheduler, system load, I/O delays,
-cache hits/misses), but I hope that it would be possible to detect the
-dependency using statistical analysis methods on large samples of data.
+cache hits/misses), but I hope that it is possible to detect the dependency
+using statistical analysis methods on large samples of data.
 
 === `collect.pl`
 
@@ -70,7 +70,7 @@ format.
 I have been doing the measurements on the same machine in two different
 environments.
 
-The first environment was usual multi user desktop Arch Linux distribution with
+The *first environment option* was usual multi user desktop Arch Linux distribution with
 few measures that I've taken to reduce the noise when doing measurements:
 
 * Reboot before each set of measurements;
@@ -82,9 +82,9 @@ few measures that I've taken to reduce the noise when doing measurements:
   with https://wiki.archlinux.org/index.php/CPU_frequency_scaling[`cpupower`]
   utility.
 
-The second environment option was to run the measurement code as the only user
-space process on the system without an init system (e.g systemd), udev, and
-various daemon processes. To achieve this, one can append `init=/bin/bash` to
+The *second environment option* was to run the measurement code as the only user
+space process on the system without an init system (e.g systemd), udev, Xorg, and
+various other daemon processes. To achieve this, one can append `init=/bin/bash` to
 kernel command line arguments. This would lead the kernel to run `/bin/bash` as
 its first and the only user process. Once the `bash` is started, you may
 manually setup the system (mount necessary partitions, load needed drivers,
@@ -128,7 +128,7 @@ $ uname -a
 Linux myhostname 4.10.3-1-ARCH #1 SMP PREEMPT Wed Mar 15 09:37:09 CET 2017 i686 GNU/Linux
 ----
 
-== Attempt #2
+== Attempt #2 footnote:[This section title isn't very descriptive. Please, ignore it.]
 
 Let's collect by million of sampes of internal and external timestamps:
 
