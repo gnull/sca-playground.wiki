@@ -239,6 +239,9 @@ This one seems to be pretty close to normal except of a group of ouliers in the
 top right corner. Let's investigate both groups of outliers and non-outliers
 separately.
 
+*TODO:* Move expressions like `i$cycles[i$cycles < 3e+4]` to separate variables
+to improve readability.
+
 .Q-Q plot for non-outliers in internal measurements
 ----
 > qqnorm(i$cycles[i$cycles < 3e+4])
@@ -247,7 +250,6 @@ separately.
 
 image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers.png[]
 
-
 .Q-Q plot for outliers in internal measurements
 ----
 > qqnorm(i$cycles[i$cycles >= 3e+4])
@@ -255,6 +257,26 @@ image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers.png[]
 ----
 
 image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers.png[]
+
+Also, let's plot https://en.wikipedia.org/wiki/Kernel_density_estimation[kernel
+density estimate (KDE)] functions (See this
+http://stackoverflow.com/questions/3541713/how-to-plot-two-histograms-together-in-r[Stackoverflow
+link] for an explanation of commands) for both outliers and non outliers to
+visualize their distributions:
+
+.Kernel density plot for non-outliers
+----
+ggplot(subset(i, cycles <= 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
+----
+
+image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers-density.svg[]
+
+.Kernel density plot for outliers
+----
+ggplot(subset(i, cycles > 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
+----
+
+image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers-density.svg[]
 
 ==== External Measurements
 
