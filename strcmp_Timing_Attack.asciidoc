@@ -269,14 +269,14 @@ visualize their distributions:
 ggplot(subset(i, cycles <= 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
 ----
 
-image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers-density.svg[]
+image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers-density.svg[]
 
 .Kernel density plot for outliers
 ----
 ggplot(subset(i, cycles > 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
 ----
 
-image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers-density.svg[]
+image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers-density.svg[]
 
 ==== External Measurements
 
