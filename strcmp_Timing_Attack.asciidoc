@@ -268,12 +268,13 @@ Also, let's plot https://en.wikipedia.org/wiki/Kernel_density_estimation[kernel
 density estimate (KDE)] functions (See this
 http://stackoverflow.com/questions/3541713/how-to-plot-two-histograms-together-in-r[Stackoverflow
 link] for an explanation of commands) for both outliers and non outliers to
-visualize their distributions:
+visualize their distributions. These examples use the `ggplot2` R package, it
+must be loaded before use with command `require(ggplot2)`.
 
 .Kernel density plot for non-outliers
 ====
 ----
-ggplot(subset(i, cycles <= 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
+> ggplot(subset(i, cycles <= 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
 ----
 
 image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers-density.svg[]
@@ -282,7 +283,7 @@ image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/atte
 .Kernel density plot for outliers
 ====
 ----
-ggplot(subset(i, cycles > 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
+> ggplot(subset(i, cycles > 3e+4), aes(cycles, fill = length)) + geom_density(alpha = 0.4)
 ----
 
 image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers-density.svg[]
