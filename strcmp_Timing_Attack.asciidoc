@@ -44,9 +44,12 @@ character not equal to `'a'` this will lead each `strcmp` call to execute `n+1`
 comparisons (Assuming that `strcmp` is implemented as a loop comparing the
 string sequentially byte-by-byte and returning when the first difference is
 found footnote:[Real Glibc `strcmp` implementation may be a lot more complex.
-E.g it may use SIMD instructions like SSE to compare multiple character with a
-single instruction or it may do some crazy heuristics. Maybe I should write my
-own dummy `strcmp` function and try attacking it.]).
+E.g it may use SIMD instructions to compare multiple character with a single
+instruction or it may do some crazy heuristics. On my machine the Glibc was
+choosing SSSE3 `strcmp` implementation that can be found here:
+https://github.com/lattera/glibc/blob/master/sysdeps/i386/i686/multiarch/strcmp-ssse3.S#L177
+. Maybe I should write my own dummy `strcmp` function and try attacking it
+first.]).
 
 In this case one might expect the execution time reported by the `./vulnerable`
 to grow if the number of matching `'a'` characters in the beginning of the
