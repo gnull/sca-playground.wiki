@@ -366,8 +366,8 @@ This data seems a lot closer to a random noise than the non-outliers.
 
 image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers-density.svg[]
 
-This plot, on the other hand, doesn't show any obvious dependency between the
-distributions.
+This plot, unlike the previous one, doesn't show any obvious difference between
+the distributions.
 
 ====
 
