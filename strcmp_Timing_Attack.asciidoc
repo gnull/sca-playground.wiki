@@ -128,7 +128,7 @@ $ uname -a
 Linux myhostname 4.10.3-1-ARCH #1 SMP PREEMPT Wed Mar 15 09:37:09 CET 2017 i686 GNU/Linux
 ----
 
-== Attempt #2 footnote:[This section title isn't very descriptive. Please, ignore it.]
+== Basic Analysis
 
 Let's collect by million of sampes of internal and external timestamps:
 
