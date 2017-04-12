@@ -275,7 +275,7 @@ Now, let's plot the same values for externally measured samples:
 image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
 ====
 
-=== Kernel Density Estimate Plots
+=== KDE Plots
 
 In previous section <<Q-Q plots>> we've noteced that the sample of execution times of the
 internal measurements consist of two groups of values (referenced as outliers
