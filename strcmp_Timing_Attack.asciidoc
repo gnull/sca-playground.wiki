@@ -241,9 +241,6 @@ This one seems to be pretty close to normal except of a group of ouliers in the
 top right corner. Let's investigate both groups of outliers and non-outliers
 separately.
 
-*TODO:* Move expressions like `i$cycles[i$cycles < 3e+4]` to separate variables
-to improve readability.
-
 .Q-Q plot for non-outliers in internal measurements
 ====
 ----
@@ -264,12 +261,34 @@ image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers.png[]
 image:./strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers.png[]
 ====
 
-Also, let's plot https://en.wikipedia.org/wiki/Kernel_density_estimation[kernel
-density estimate (KDE)] functions (See this
+==== External Measurements
+
+Now, let's plot the same values for externally measured samples:
+
+.Q-Q plot for externally measured samples
+====
+----
+> qqnorm(e$cycles)
+> qqline(e$cycles)
+----
+
+image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
+====
+
+=== Kernel Density Estimate Plots
+
+In previous section we've noteced that the sample of execution times of the
+internal measurements consist of two groups of values (referenced as outliers
+and non-ouliers there) that lie very far away from each other. In this section
+I'm going to plot
+https://en.wikipedia.org/wiki/Kernel_density_estimation[kernel density estimate
+(KDE)] functions (See this
 http://stackoverflow.com/questions/3541713/how-to-plot-two-histograms-together-in-r[Stackoverflow
-link] for an explanation of commands) for both outliers and non outliers to
-visualize their distributions. These examples use the `ggplot2` R package, it
-must be loaded before use with command `require(ggplot2)`.
+link] for an explanation of commands) of groups with different length of mathin
+prefix for both outliers and non outliers to visualize their distributions.
+
+These examples use the `ggplot2` R package, it must be loaded before use with
+command `require(ggplot2)`.
 
 .Kernel density plot for non-outliers
 ====
@@ -287,20 +306,6 @@ image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/atte
 ----
 
 image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers-density.svg[]
-====
-
-==== External Measurements
-
-Now, let's plot the same values for externally measured samples:
-
-.Q-Q plot for externally measured samples
-====
-----
-> qqnorm(e$cycles)
-> qqline(e$cycles)
-----
-
-image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
 ====
 
 === ANOVA
