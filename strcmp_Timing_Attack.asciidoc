@@ -277,15 +277,16 @@ image:./strcmp_Timing_Attack/attempt-2/plots/ext-to-5-init.png[]
 
 === Kernel Density Estimate Plots
 
-In previous section we've noteced that the sample of execution times of the
+In previous section <<Q-Q plots>> we've noteced that the sample of execution times of the
 internal measurements consist of two groups of values (referenced as outliers
 and non-ouliers there) that lie very far away from each other. In this section
 I'm going to plot
 https://en.wikipedia.org/wiki/Kernel_density_estimation[kernel density estimate
 (KDE)] functions (See this
 http://stackoverflow.com/questions/3541713/how-to-plot-two-histograms-together-in-r[Stackoverflow
-link] for an explanation of commands) of groups with different length of mathin
-prefix for both outliers and non outliers to visualize their distributions.
+link] for an explanation of commands) of groups with different length of
+matching prefix for both outliers and non outliers to visualize their
+distributions.
 
 These examples use the `ggplot2` R package, it must be loaded before use with
 command `require(ggplot2)`.
@@ -297,6 +298,64 @@ command `require(ggplot2)`.
 ----
 
 image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-non-outliers-density.svg[]
+
+On this plot it is clearly seen that the distributions of time measurements
+within groups with different matching prefix length are very similar to each
+other and get shifted to the right more as the length increases.
+====
+
+Let's see how do the aggregated mean and standard deviation values of these
+groups of measurements differ from ones of the whole sample of internal
+measurements.
+
+.Aggregated mean and SD for non-outliers
+====
+----
+> aggregate(cycles ~ length, subset(i, cycles <= 3e+4), mean)
+  length    cycles
+1      0  879.6399
+2      1  893.1818
+3      2  928.0926
+4      3  959.2073
+5      4 1009.3412
+> aggregate(cycles ~ length, subset(i, cycles <= 3e+4), sd)
+  length   cycles
+1      0 51.76443
+2      1 49.22182
+3      2 50.63420
+4      3 50.77249
+5      4 52.56637
+----
+
+If we compare this result with the one that corresponds to the whole sample of
+internal measurements which is present at the beginning of <<Basic Analysis>>
+section it is seen that this result shows the dependency between `length` and
+`cycles` more clearly and has much smaller SD values.
+
+====
+
+And the same thing for outliers:
+
+.Aggregated mean and SD for outliers
+====
+----
+> aggregate(cycles ~ length, subset(i, cycles > 3e+4), mean)
+  length   cycles
+1      0 74974.74
+2      1 75666.55
+3      2 70798.57
+4      3 72086.87
+5      4 74075.92
+> aggregate(cycles ~ length, subset(i, cycles > 3e+4), sd)
+  length   cycles
+1      0 11941.38
+2      1 13076.91
+3      2 12519.56
+4      3 12376.46
+5      4 17141.70
+----
+
+This data seems a lot closer to a random noise than the non-outliers.
 ====
 
 .Kernel density plot for outliers
@@ -306,6 +365,10 @@ image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/atte
 ----
 
 image:https://cdn.rawgit.com/wiki/gnull/sca-playground/strcmp_Timing_Attack/attempt-2/plots/int-to-5-init-outliers-density.svg[]
+
+This plot, on the other hand, doesn't show any obvious dependency between the
+distributions.
+
 ====
 
 === ANOVA
