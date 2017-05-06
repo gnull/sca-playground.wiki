@@ -68,6 +68,26 @@ collects the timestamps reported by the program that was run and writes them
 together with parameters passed to the program to standard output in CSV
 format.
 
+For example, running `./collect.pl './vulnerable' 5 20 10 2> /dev/null` could
+produce the following CSV table:
+
+----
+iterations,length,cycles
+20,6,2127
+20,8,1871
+20,6,1414
+20,8,2093
+20,8,2530`
+----
+
+Here each row following the header contains information about a run of
+`./vulnerable`.  The `iterations` column contains the number of iterations of
+the `for` loop that `vulnerable` has executed at each run (The `collect.pl`
+script doesn't change the number of iterations for different runs, so this
+column usually contains the same value). The `length` is the number of `'a'`
+characters at the beginning of passed string. The `cycles` column is the number
+of CPU clock cycles that it took for the internal `for` loop to execute.
+
 === Measurement Environment
 
 I have been doing the measurements on the same machine in two different
