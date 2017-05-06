@@ -246,8 +246,6 @@ normal. This section presents
 http://data.library.virginia.edu/understanding-q-q-plots/[Q-Q plots] that allow
 us to visually compare obtained sample distributions with normal distribution.
 
-*TODO:* Write more detailed interpretation of the plots below.
-
 ==== Internal measurements
 
 .Q-Q plot for internally measured samples
@@ -484,6 +482,12 @@ $length
 4-3  225.94961 -214.66481 666.5640 0.6284231
 
 ----
+
+As one would expect, this this output shows huge P-values. This means that
+differences of execution times between groups of measurements with different
+length of matching string are so insignificant, that there are very high
+chances to obtain similar measurements in from a population where these groups
+are completely independent.
 
 === Linear Model
 
